@@ -1,0 +1,9 @@
+# Backend environment (copy to backend/.env)
+APP_ENV=development
+SECRET_KEY=replace-with-a-long-random-secret
+DATABASE_URL=sqlite:///./grams_suraksha.db
+CORS_ORIGINS=http://localhost:5173
+BOOTSTRAP_ADMIN_EMAIL=admin@example.invalid
+BOOTSTRAP_ADMIN_PASSWORD=replace-this-development-password
+SESSION_TTL_HOURS=12
+DEVICE_STALE_SECONDS=180

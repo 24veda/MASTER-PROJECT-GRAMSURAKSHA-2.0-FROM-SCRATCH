@@ -1,0 +1,7 @@
+// Copy to config.h locally; never commit real credentials.
+#pragma once
+#define WIFI_SSID "SET_LOCALLY"
+#define WIFI_PASSWORD "SET_LOCALLY"
+#define API_BASE_URL "https://your-api.example"
+#define DEVICE_TOKEN "SET_PER_DEVICE_TOKEN_LOCALLY"
+// GPIO mapping intentionally omitted until exact board + sensor wiring is confirmed.

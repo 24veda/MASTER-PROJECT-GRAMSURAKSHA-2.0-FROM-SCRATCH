@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: gramsuser
+      POSTGRES_USER: gramsuser
+      POSTGRES_PASSWORD: local-only-change-me
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gramsuser"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  api:
+    build: ./backend
+    environment:
+      APP_ENV: development
+      SECRET_KEY: local-only-change-me-before-use
+      DATABASE_URL: postgresql+psycopg://gramsuser:local-only-change-me@db:5432/gramsuser
+      CORS_ORIGINS: http://localhost:5173
+    depends_on:
+      db:
+        condition: service_healthy
+    ports: ["8000:8000"]
+volumes:
+  pgdata:
